@@ -98,7 +98,7 @@ class SpaceShooter(arcade.Window):
         cloud = FlyingSprite("images/cloud.png", SCALING)
 
         # Set its position to a random height and off screen right
-        cloud.left = random.randint(self.width, self.width + 80)
+        cloud.left = random.randint(self.width, self.width + 80 +)
         cloud.top = random.randint(10, self.height - 10)
 
         # Set its speed to a random speed heading left
