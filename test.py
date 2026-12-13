@@ -46,7 +46,7 @@ class SpaceShooter(arcade.Window):
         arcade.set_background_color(arcade.color.SKY_BLUE)
 
         # Set up the player
-        self.player = arcade.Sprite("images/jet.png", SCALING)
+        
         self.player.center_y = self.height / 2
         self.player.left = 10
         self.all_sprites.append(self.player)
@@ -54,8 +54,7 @@ class SpaceShooter(arcade.Window):
         # Spawn a new enemy every 0.25 seconds
         arcade.schedule(self.add_enemy, 0.25)
 
-        # Spawn a new cloud every second
-        arcade.schedule(self.add_cloud, 1.0)
+        
 
 
 ##-------------------end intialization
