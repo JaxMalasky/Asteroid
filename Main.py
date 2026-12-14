@@ -2,8 +2,13 @@ import arcade
 import random
 import math
 from Player import Player
-from Asteroid import Asteroid
+from Asteroid import *
 from Projectile import Lazer
+
+START_SCREEN = 0
+PLAYING = 1
+GAME_OVER = 2
+PAUSED = 3
 
 
 # Constants
@@ -18,21 +23,18 @@ class AsteroidGame(arcade.Window):
 
 
     def __init__(self, width, height, title):
+        
 
         super().__init__(width, height, title) #super allows a class to access methods from its parent class
                                                 #the parent arcades intialization is what creates and configures the actual game window
        # Add it to the enemies list
-        asteroid = Asteroid(self.width, self.height)
 
 
         self.all_sprites = arcade.SpriteList()
         self.enemies_list = arcade.SpriteList()
         self.projectile_list = arcade.SpriteList()
-
-        
-        self.enemies_list.append(asteroid)
-        self.all_sprites.append(asteroid)  
-
+        self.hit_enemies = []
+        self.lives = 3;
         
         
        
@@ -54,7 +56,7 @@ class AsteroidGame(arcade.Window):
     
             # Set up the player
             
-            self.player = Player()
+            self.player = Player(SCREEN_WIDTH, SCREEN_HEIGHT)
             
             self.player.center_y = self.height/2
             self.player.center_x =  self.height/2
@@ -71,12 +73,27 @@ class AsteroidGame(arcade.Window):
 
         self.enemies_list.append(asteroid)
         self.all_sprites.append(asteroid)
-                
+
+    def add_small_enemy(self, asteroid):
+
+         small_asteroid = SmallAsteroid(asteroid, self.width, self.height)
+         self.enemies_list.append(small_asteroid)
+         self.all_sprites.append(small_asteroid)
+        
+    def respawn(self):
+        
+        
+        self.player.reset()
+        self.lives = self.lives - 1
+        if self.lives <= 0 : 
+            self.game_over(self)
     
+    def game_over(self):
+         arcade.close_window()
+     
     
     def on_key_press(self, symbol, modifiers):
 
-            
             """Handle user keyboard input
             Q: Quit the game
             P: Pause/Unpause the game
@@ -87,7 +104,6 @@ class AsteroidGame(arcade.Window):
                 symbol {int} -- Which key was pressed
                 modifiers {int} -- Which modifiers were pressed
             """
-
 
             if symbol in (arcade.key.W, arcade.key.UP):
                 
@@ -103,7 +119,8 @@ class AsteroidGame(arcade.Window):
             if symbol in (arcade.key.D, arcade.key.RIGHT):
                 self.continue_rotate_right = True
             if symbol == arcade.key.R:
-                        self.reset()
+                 self.player.reset
+                        
 
     def on_key_release(self, symbol: int, modifiers: int):
         # """Undo movement vectors when movement keys are released
@@ -128,10 +145,13 @@ class AsteroidGame(arcade.Window):
             self.continue_rotate_right = False
             self.continue_rotate_left = False
         if symbol == arcade.key.SPACE:
-             lazer = Lazer(self.player, self.enemies_list, SCREEN_WIDTH, SCREEN_HEIGHT)
-             self.projectile_list.append(lazer)
-             self.all_sprites.append(lazer)
+            lazer = Lazer(self.player, self.enemies_list, SCREEN_WIDTH, SCREEN_HEIGHT)
+            self.projectile_list.append(lazer)
+            self.all_sprites.append(lazer)
 
+
+     
+        
 
     def on_update(self, delta_time: float):
         # """Update the positions and statuses of all game objects
@@ -162,9 +182,10 @@ class AsteroidGame(arcade.Window):
 
             if self.backwards_thrusting:
                  self.player.move_backwards(delta_time)
-    
+
+            self.player.check_screen_collision(delta_time)            
             # Update everything
-            self.all_sprites.update(delta_time)
+            
 
 
     
@@ -177,9 +198,35 @@ class AsteroidGame(arcade.Window):
                 self.player.bottom = 0
             if self.player.left < 0:
                 self.player.left = 0    
+
         # Did you hit anything? If so, end the game
             if self.player.collides_with_list(self.enemies_list):
-                arcade.close_window()
+                self.respawn()
+                
+
+        #Handel Collision 
+            
+            for projectile in list(self.projectile_list):
+                hit_enemies = projectile.collides_with_list(self.enemies_list)
+
+                for enemy in hit_enemies:
+                    projectile.remove_from_sprite_lists()
+                    
+                    if type(enemy) is Asteroid:
+
+                        for i in range(3):
+                            self.add_small_enemy(enemy)
+                        
+
+                    enemy.remove_from_sprite_lists()
+            
+            self.all_sprites.update(delta_time)
+
+
+        
+
+            
+            
 
 
     def on_draw(self):
@@ -203,6 +250,10 @@ class AsteroidGame(arcade.Window):
             arcade.draw_text(
                  round(self.player.change_y, 5), 400, 900, arcade.color.WHITE, 24
             )
+
+            arcade.draw_text(
+                             f"LIVES: {self.lives}", 800, 900, arcade.color.WHITE, 24
+                        )
 
 
             arcade.draw_text(
