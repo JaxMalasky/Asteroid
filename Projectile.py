@@ -10,8 +10,8 @@ class Projectile(arcade.Sprite):
 
         self.asteroid_list = asteroid_list
 
-        self.center_y = player.center_y
-        self.center_x = player.center_x
+        self.center_y = player.center_y 
+        self.center_x = player.center_x  
 
         angle = math.radians(90 - player.angle)
         self.angle = player.angle

@@ -17,8 +17,8 @@ class Player(arcade.Sprite):
         self.collision_timer = 0
         self.collision_delay = 0.5
 
-
-
+        self.center_x = 600
+        self.center_y = 500
 
 
      #player input handeling 
@@ -27,7 +27,7 @@ class Player(arcade.Sprite):
             #  speed = -8
     
             angle = math.radians(90 - self.angle)
-            self.enemies_list = arcade.SpriteList()
+            #self.enemies_list = arcade.SpriteList()
             #  self.player.velocity = (
             #     math.cos(angle) * speed,
             #     math.sin(angle) * speed
@@ -41,7 +41,7 @@ class Player(arcade.Sprite):
     def move_backwards(self, delta_time):
             acceleration = self.acceleration  * -1
             #  speed = -8
-    
+
             angle = math.radians(90 - self.angle)
     
             #  self.player.velocity = (

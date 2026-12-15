@@ -2,6 +2,8 @@ import arcade
 import random
 
 
+##ARCADE TUTORIAL FROM WEBSITE
+
 
 # Constants
 SCREEN_WIDTH = 800
@@ -20,14 +22,13 @@ class SpaceShooter(arcade.Window):
     # """
         
 
-    def __init__(self, width, height, title):
+    def __init__(self, width, height, title): ##create game object
         """Initialize the game
         """
         super().__init__(width, height, title)
 
         # Set up the empty sprite lists
         self.enemies_list = arcade.SpriteList()
-        self.clouds_list = arcade.SpriteList()
         self.all_sprites = arcade.SpriteList()
 
         self.paused = False
@@ -37,16 +38,11 @@ class SpaceShooter(arcade.Window):
         super().on_close()
   
 
-
-    def setup(self):
-        """Get the game ready to play
-        """
+    def setup(self): ##prepare the game, runs once
 
         # Set the background color
         arcade.set_background_color(arcade.color.SKY_BLUE)
-
         # Set up the player
-        
         self.player.center_y = self.height / 2
         self.player.left = 10
         self.all_sprites.append(self.player)
@@ -60,30 +56,23 @@ class SpaceShooter(arcade.Window):
 ##-------------------end intialization
 
     def add_enemy(self, delta_time: float):
-        # """Adds a new enemy to the screen
+        #delta_time {float} -- How much time has passed since the last call
+       
 
-        # Arguments:
-        #     delta_time {float} -- How much time has passed since the last call
-        # """
-
-        # First, create the new enemy sprite
-        #enemy = arcade.Sprite("images/missile.png", SCALING)
-        # First, create the new enemy sprite
+       #set image of enemy sprite
         enemy = FlyingSprite("images/missile.png", SCALING)
 
-        # Set its position to a random height and off screen right
+        #random spawn location outside the window
         enemy.left = random.randint(self.width, self.width + 80)
         enemy.top = random.randint(10, self.height - 10)   
 
-        # Set its speed to a random speed heading left
+        #random velocity vector 
         enemy.velocity = (random.randint(-20, -5), 0)
 
         # Add it to the enemies list
         self.enemies_list.append(enemy)
         self.all_sprites.append(enemy)
 
-        if enemy.right < 0:
-            enemy.remove_from_sprite_lists()
 
    
     def add_cloud(self, delta_time: float):
