@@ -2,9 +2,7 @@ import arcade
 import random
 
 class FloatingSprite(arcade.Sprite):
-    # """Base class for all flying sprites
-    # Flying sprites include enemies and clouds
-    # """
+   
     def __init__(self, screen_width, screen_height):
         super().__init__()
 

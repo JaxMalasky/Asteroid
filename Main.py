@@ -87,27 +87,27 @@ class AsteroidGame(arcade.Window):
 
             
 #-----------Custom Functions----------------------------------#
-    def add_enemy(self, delta_time):
+    def add_enemy(self, delta_time): # creates an asteroid and adds it to the sprite lists
         asteroid = Asteroid(self.width, self.height)
         self.enemies_list.append(asteroid)
         self.all_sprites.append(asteroid)
 
-    def add_small_enemy(self, asteroid):
+    def add_small_enemy(self, asteroid): #creates a small asteroid and adds it to the sprite lists
          small_asteroid = SmallAsteroid(asteroid, self.width, self.height)
          self.enemies_list.append(small_asteroid)
          self.all_sprites.append(small_asteroid)
         
-    def respawn(self):
+    def respawn(self): #handels lives and calls game over on using all three
         arcade.play_sound(self.blow_up, volume=1)
         self.player.reset()
         self.lives = self.lives - 1
         if self.lives <= 0 : 
             self.game_over()
-    def game_over(self): 
+    def game_over(self):  #closes game
          arcade.close_window()
 
 
-    def draw_tools(self):
+    def draw_tools(self): #called in update to dispaly tools 
             arcade.draw_text(
                 f"Velocity: {round(self.player.change_y , 5)}", 50,100, arcade.color.WHITE, 24
             )     
@@ -191,10 +191,9 @@ class AsteroidGame(arcade.Window):
 
     def on_update(self, delta_time: float):
           
-            def on_update(self, delta_time: float):
-                print("Game is updating")
+            
     
-
+        #update player movement
             if self.continue_rotate_left:
                 self.player.rotate_left(delta_time)
 
@@ -208,7 +207,7 @@ class AsteroidGame(arcade.Window):
                  self.player.move_backwards(delta_time)
 
             self.player.check_screen_collision(delta_time)            
-            # Update everything
+            
             
 
             #Keep the player on screen

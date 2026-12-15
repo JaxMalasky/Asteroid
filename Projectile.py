@@ -2,9 +2,7 @@ import arcade
 import math
 
 class Projectile(arcade.Sprite):
-    # """Base class for all flying sprites
-    # Flying sprites include enemies and clouds
-    # """
+   # Asteroid_list is not actually needed sense collsion is no longer being handeled by it. 
     def __init__(self, player, speed, asteroid_list, screen_width, screen_height):
         super().__init__()
 
@@ -41,6 +39,8 @@ class Lazer(Projectile):
 
         self.texture = arcade.load_texture("images/lazer.png")  
 
+
+    # UNUSED OBJECT COLLISSION, MAYBE USEFULL FOR OTHERTHINGS BUT IS BEST HANDELD IN ASTEROIDGAME CLASS
     # def update(self, delta_time):
 
     #     super().update(delta_time)
